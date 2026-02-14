@@ -1,0 +1,127 @@
+:root {
+  --bg-start: #111827;
+  --bg-end: #1f2937;
+  --card: rgba(17, 24, 39, 0.75);
+  --card-border: rgba(148, 163, 184, 0.18);
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --key: rgba(55, 65, 81, 0.95);
+  --key-hover: rgba(75, 85, 99, 0.95);
+  --operator: #3b82f6;
+  --operator-hover: #2563eb;
+  --equals: #22c55e;
+  --equals-hover: #16a34a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at top, var(--bg-end), var(--bg-start));
+  color: var(--text);
+}
+
+.app {
+  width: min(92vw, 390px);
+}
+
+.calculator {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 1.35rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  padding: 1.2rem;
+}
+
+.display {
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 0.95rem;
+  padding: 0.9rem 1rem;
+  text-align: right;
+  margin-bottom: 1rem;
+  min-height: 86px;
+}
+
+.history {
+  color: var(--muted);
+  min-height: 1.2rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.result {
+  margin: 0;
+  font-size: clamp(1.7rem, 6.2vw, 2.3rem);
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.68rem;
+}
+
+.key {
+  border: 0;
+  border-radius: 0.88rem;
+  padding: 0.9rem;
+  font-size: 1.1rem;
+  font-weight: 650;
+  color: var(--text);
+  background: var(--key);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+  transition: transform 120ms ease, filter 140ms ease, background 140ms ease;
+}
+
+.key:hover {
+  background: var(--key-hover);
+  filter: brightness(1.06);
+}
+
+.key:active,
+.key.pressed {
+  transform: translateY(2px) scale(0.97);
+  filter: brightness(0.95);
+}
+
+.key:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.operator {
+  background: var(--operator);
+}
+
+.operator:hover {
+  background: var(--operator-hover);
+}
+
+.equals {
+  background: var(--equals);
+}
+
+.equals:hover {
+  background: var(--equals-hover);
+}
+
+.utility {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+.utility:hover {
+  background: rgba(100, 116, 139, 0.75);
+}
+
+.span-2 {
+  grid-column: span 2;
+}
